@@ -392,22 +392,22 @@
                         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex items-center justify-between">
                             <div>
                                 <p class="text-xs font-semibold text-slate-500 uppercase">Siswa Mutasi</p>
-                                <h4 id="dash-mutasi-total" class="font-display font-extrabold text-sm sm:text-base text-madrasah-900 mt-1">0 Siswa</h4>
-                                <p id="dash-mutasi-detail" class="text-xs text-slate-600 font-medium">Masuk: 0 | Keluar: 0</p>
+                                <h4 id="dash-mutasi-total" class="font-display font-extrabold text-sm sm:text-base text-rose-700 mt-1">0 Siswa Mutasi</h4>
+                                <p id="dash-mutasi-detail" class="text-xs text-slate-500">Masuk: 0 | Keluar: 0</p>
                             </div>
-                            <div class="w-11 h-11 rounded-2xl bg-madrasah-900 text-emas-400 flex items-center justify-center text-lg shrink-0">
+                            <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg shrink-0">
                                 <i class="fas fa-exchange-alt"></i>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Grafik Statistik (3 Grafik Sesuai Permintaan) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Grafik Statistik (4 Grafik Sesuai Permintaan: Siswa L/P per Kelas, Absensi Per Bulan, Alumni L/P 3 Tahun & Rekap Kelas L/P) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
                         <!-- Grafik 1: Siswa L/P per Kelas -->
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                             <div class="flex items-center justify-between mb-3">
                                 <h3 class="font-display font-bold text-sm text-slate-800">Siswa (L/P) per Kelas</h3>
-                                <span class="text-[11px] bg-madrasah-50 text-madrasah-800 px-2 py-0.5 rounded-md font-semibold">Rekap Aktif</span>
+                                <span class="text-[11px] bg-madrasah-50 text-madrasah-800 px-2 py-0.5 rounded-md font-semibold">Aktif</span>
                             </div>
                             <div class="h-56">
                                 <canvas id="chartSiswaKelas"></canvas>
@@ -425,16 +425,25 @@
                             </div>
                         </div>
 
-                        <!-- Grafik 3: Alumni L/P 3 Tahun Terakhir / Toggle Rekap Kelas L/P -->
+                        <!-- Grafik 3: Alumni L/P 3 Tahun Terakhir -->
                         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <h3 id="chart3-title" class="font-display font-bold text-sm text-slate-800">Alumni (L/P) 3 Tahun Terakhir</h3>
-                                <button onclick="toggleChart3Mode()" class="text-[11px] bg-madrasah-900 hover:bg-madrasah-800 text-emas-400 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">
-                                    <i class="fas fa-sync-alt mr-1"></i> Ganti Rekap
-                                </button>
+                                <h3 class="font-display font-bold text-sm text-slate-800">Alumni (L/P) 3 Tahun Terakhir</h3>
+                                <span class="text-[11px] bg-madrasah-900 text-emas-400 px-2 py-0.5 rounded-md font-bold">Lulusan</span>
                             </div>
                             <div class="h-56">
                                 <canvas id="chartAlumniTahun"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Grafik 4: Rekap Jumlah Per Kelas Siswa Laki-Laki & Perempuan -->
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <h3 class="font-display font-bold text-sm text-slate-800">Rekap Kelas Siswa (L & P)</h3>
+                                <span class="text-[11px] bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded-md font-bold">Per Kelas</span>
+                            </div>
+                            <div class="h-56">
+                                <canvas id="chartRekapKelasLP"></canvas>
                             </div>
                         </div>
                     </div>
@@ -635,21 +644,22 @@
                                 <div><label class="font-semibold block mb-1">Nama Lengkap & Gelar *</label><input type="text" id="g-nama" required class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">NIP</label><input type="text" id="g-nip" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">NUPTK</label><input type="text" id="g-nuptk" class="w-full border rounded-lg p-2"></div>
-                                <div><label class="font-semibold block mb-1">NPK</label><input type="text" id="g-npk" class="w-full border rounded-lg p-2"></div>
+                                <div><label class="font-semibold block mb-1">PegID</label><input type="text" id="g-pegid" placeholder="ID Pegawai / Simpatika" class="w-full border rounded-lg p-2"></div>
 
+                                <div><label class="font-semibold block mb-1">NPK</label><input type="text" id="g-npk" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">NIK Guru / Tendik</label><input type="text" id="g-nik" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">Tempat Lahir</label><input type="text" id="g-tmpLahir" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">Tanggal Lahir</label><input type="date" id="g-tglLahir" class="w-full border rounded-lg p-2"></div>
+
                                 <div><label class="font-semibold block mb-1">Jenis Kelamin (L/P)</label>
                                     <select id="g-jk" class="w-full border rounded-lg p-2"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select>
                                 </div>
-
                                 <div><label class="font-semibold block mb-1">Mapel / Jabatan</label><input type="text" id="g-mapel" placeholder="Contoh: Guru Fiqih / Wali Kelas" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">Pendidikan Terakhir</label><input type="text" id="g-pendidikan" placeholder="S1 / S2" class="w-full border rounded-lg p-2"></div>
                                 <div><label class="font-semibold block mb-1">No. HP Guru / Tendik</label><input type="text" id="g-hp" class="w-full border rounded-lg p-2"></div>
-                                <div><label class="font-semibold block mb-1">Upload Foto Guru</label><input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'g-foto-data')" class="w-full border rounded-lg p-1.5 text-[11px]"><input type="hidden" id="g-foto-data"></div>
 
-                                <div class="sm:col-span-4"><label class="font-semibold block mb-1">Alamat Lengkap Guru / Tendik</label><input type="text" id="g-alamat" class="w-full border rounded-lg p-2"></div>
+                                <div class="sm:col-span-2"><label class="font-semibold block mb-1">Alamat Lengkap Guru / Tendik</label><input type="text" id="g-alamat" class="w-full border rounded-lg p-2"></div>
+                                <div class="sm:col-span-2"><label class="font-semibold block mb-1">Upload Foto Guru</label><input type="file" accept="image/*" onchange="handlePhotoUpload(event, 'g-foto-data')" class="w-full border rounded-lg p-1.5 text-[11px]"><input type="hidden" id="g-foto-data"></div>
                             </div>
 
                             <div class="flex justify-end gap-2 pt-2">
@@ -812,7 +822,7 @@
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div>
                                 <h2 class="font-display font-bold text-lg text-madrasah-900">Kartu Identitas Guru & Tenaga Kependidikan</h2>
-                                <p class="text-xs text-slate-500">Dilengkapi QR Code verifikasi kepegawaian, jenis kelamin, NIP/NUPTK, dan unggah model desain sendiri.</p>
+                                <p class="text-xs text-slate-500">Dilengkapi QR Code verifikasi kepegawaian, jenis kelamin, NIP/NUPTK, PegID, NPK, alamat, jabatan, dan unggah model desain sendiri.</p>
                             </div>
                             <div class="flex flex-wrap items-center gap-3">
                                 <select id="select-kartu-guru" onchange="renderKartuGuru()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"></select>
@@ -1221,28 +1231,28 @@
                             <p class="text-xs text-slate-500">Cadangkan seluruh data siswa, guru, prestasi, sanksi, surat, dan pengaturan ke dalam satu file JSON.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
-                            <button onclick="backupDatabase()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
-                                <i class="fas fa-cloud-download-alt"></i> Download Backup (.json)
-                            </button>
-                            <label class="bg-amber-500 hover:bg-amber-600 text-madrasah-950 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
-                                <i class="fas fa-cloud-upload-alt"></i> Restore Data (.json)
-                                <input type="file" accept=".json" onchange="restoreDatabase(event)" class="hidden">
-                            </label>
-                        </div>
+                        <button onclick="backupDatabase()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-cloud-download-alt"></i> Download Backup (.json)
+                        </button>
+                        <label class="bg-amber-500 hover:bg-amber-600 text-madrasah-950 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer">
+                            <i class="fas fa-cloud-upload-alt"></i> Restore Data (.json)
+                            <input type="file" accept=".json" onchange="restoreDatabase(event)" class="hidden">
+                        </label>
                     </div>
+                </div>
 
-                    <!-- Panduan Embed Google Sites -->
-                    <div class="bg-madrasah-50 border border-madrasah-200 rounded-2xl p-6 space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                                <h3 class="font-display font-bold text-base text-madrasah-950">Kode & Panduan Embed ke Google Sites</h3>
-                                <p class="text-xs text-slate-600">Gunakan opsi <strong>Sematkan Kode (Embed Code)</strong> di Google Sites atau host file HTML ini dan sematkan URL-nya dengan iframe responsif.</p>
-                            </div>
-                            <button onclick="copyEmbedCode()" class="bg-madrasah-900 hover:bg-madrasah-800 text-emas-400 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                                <i class="fas fa-copy"></i> Salin Kode Iframe
-                            </button>
+                <!-- Panduan Embed Google Sites -->
+                <div class="bg-madrasah-50 border border-madrasah-200 rounded-2xl p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display font-bold text-base text-madrasah-950">Kode & Panduan Embed ke Google Sites</h3>
+                            <p class="text-xs text-slate-600">Gunakan opsi <strong>Sematkan Kode (Embed Code)</strong> di Google Sites atau host file HTML ini dan sematkan URL-nya dengan iframe responsif.</p>
                         </div>
-                        <pre id="google-sites-embed-code" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] overflow-x-auto leading-relaxed">&lt;!-- Tempelkan di Google Sites: Menu Sisipkan (Insert) &gt; Sematkan (Embed) &gt; Sematkan menurut URL / Kode --&gt;
+                        <button onclick="copyEmbedCode()" class="bg-madrasah-900 hover:bg-madrasah-800 text-emas-400 px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fas fa-copy"></i> Salin Kode Iframe
+                        </button>
+                    </div>
+                    <pre id="google-sites-embed-code" class="bg-slate-900 text-emerald-300 p-4 rounded-xl text-[11px] overflow-x-auto leading-relaxed">&lt;!-- Tempelkan di Google Sites: Menu Sisipkan (Insert) &gt; Sematkan (Embed) &gt; Sematkan menurut URL / Kode --&gt;
 &lt;div style="width:100%;max-width:100%;overflow:hidden;border-radius:16px;"&gt;
   &lt;iframe
     src="https://DOMAIN-ANDA.github.io/sim_mas_darul_falah.html"
@@ -1253,10 +1263,10 @@
     referrerpolicy="no-referrer-when-downgrade"&gt;
   &lt;/iframe&gt;
 &lt;/div&gt;</pre>
-                    </div>
+                </div>
 
-                    <!-- Reset ke Data Awal -->
-                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <!-- Reset ke Data Awal -->
+                <div class="bg-rose-50 border border-rose-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
                             <h4 class="font-bold text-sm text-rose-900">Reset Data ke Pengaturan Awal (Default)</h4>
                             <p class="text-xs text-rose-700">Mengembalikan aplikasi ke data contoh awal MAS Darul Falah jika diperlukan.</p>
@@ -1384,13 +1394,13 @@
             ],
             guru: [
                 {
-                    id: "G001", nama: "Ustadz H. Abdul Rahman, Lc., M.Ag", nip: "19820415 200901 1 008", nuptk: "4747760661200012", npk: "2821540098011",
+                    id: "G001", nama: "Ustadz H. Abdul Rahman, Lc., M.Ag", nip: "19820415 200901 1 008", nuptk: "4747760661200012", pegid: "PEG-131211001", npk: "2821540098011",
                     nik: "1107011504820001", tmpLahir: "Aceh Utara", tglLahir: "1982-04-15", jk: "Laki-laki",
                     mapel: "Wakamad Kurikulum / Guru Tafsir", pendidikan: "S2 Ilmu Agama Islam", hp: "081260998877",
                     alamat: "Komplek Guru MAS Darul Falah No. 2", foto: "https://placehold.co/150x180/064e3b/eab308?text=Ust+Abdul"
                 },
                 {
-                    id: "G002", nama: "Cut Meutia Sari, S.Pd., M.Pd", nip: "19881120 201403 2 003", nuptk: "8452766667210043", npk: "2882011043022",
+                    id: "G002", nama: "Cut Meutia Sari, S.Pd., M.Pd", nip: "19881120 201403 2 003", nuptk: "8452766667210043", pegid: "PEG-131211002", npk: "2882011043022",
                     nik: "1107016011880002", tmpLahir: "Banda Aceh", tglLahir: "1988-11-20", jk: "Perempuan",
                     mapel: "Guru Matematika & Wali Kelas XII", pendidikan: "S2 Pendidikan Matematika", hp: "085260112233",
                     alamat: "Jl. Melati No. 10, Darul Falah", foto: "https://placehold.co/150x180/047857/fde047?text=Cut+Meutia"
@@ -1425,7 +1435,6 @@
         if (!DB.absensiHarian) DB.absensiHarian = {};
         let currentPreviewTextForWA = "";
         let charts = {};
-        let chart3Mode = 'alumni'; // 'alumni' atau 'rekapKelas'
         let pendingConfirmCallback = null;
 
         function confirmResetDefault() {
@@ -1484,6 +1493,7 @@
             const form = document.getElementById('form-guru');
             if (form) form.reset();
             document.getElementById('g-id').value = '';
+            document.getElementById('g-pegid').value = '';
             document.getElementById('g-foto-data').value = '';
         }
 
@@ -1651,21 +1661,21 @@
             const lastMasuk = suratMasuk[suratMasuk.length - 1];
             const lastKeluar = suratKeluar[suratKeluar.length - 1];
 
-            document.getElementById('dash-last-surat-masuk').textContent = lastMasuk ? lastMasuk.nomor : '-';
-            document.getElementById('dash-last-surat-masuk-perihal').textContent = lastMasuk ? lastMasuk.perihal : 'Belum ada surat masuk';
-            document.getElementById('dash-last-surat-keluar').textContent = lastKeluar ? lastKeluar.nomor : '-';
-            document.getElementById('dash-last-surat-keluar-perihal').textContent = lastKeluar ? lastKeluar.perihal : 'Belum ada surat keluar';
+            setText('dash-last-surat-masuk', lastMasuk ? lastMasuk.nomor : '-');
+            setText('dash-last-surat-masuk-perihal', lastMasuk ? lastMasuk.perihal : 'Belum ada surat masuk');
+            setText('dash-last-surat-keluar', lastKeluar ? lastKeluar.nomor : '-');
+            setText('dash-last-surat-keluar-perihal', lastKeluar ? lastKeluar.perihal : 'Belum ada surat keluar');
 
             const siswaAktif = DB.siswa.filter(x => x.status === 'Aktif');
             const sL = siswaAktif.filter(x => x.jk === 'Laki-laki').length;
             const sP = siswaAktif.filter(x => x.jk === 'Perempuan').length;
-            document.getElementById('dash-populasi').textContent = `${siswaAktif.length} Siswa & ${DB.guru.length} Guru`;
-            document.getElementById('dash-gender-split').textContent = `Siswa L: ${sL} | P: ${sP}`;
+            setText('dash-populasi', `${siswaAktif.length} Siswa & ${DB.guru.length} Guru`);
+            setText('dash-gender-split', `Siswa L: ${sL} | P: ${sP}`);
 
             const mutasiMasuk = DB.mutasi.filter(m => m.jenis === 'Mutasi Masuk').length;
             const mutasiKeluar = DB.mutasi.filter(m => m.jenis === 'Mutasi Keluar').length;
-            document.getElementById('dash-mutasi-total').textContent = `${DB.mutasi.length} Siswa Mutasi`;
-            document.getElementById('dash-mutasi-detail').textContent = `Masuk: ${mutasiMasuk} | Keluar: ${mutasiKeluar}`;
+            setText('dash-mutasi-total', `${DB.mutasi.length} Siswa Mutasi`);
+            setText('dash-mutasi-detail', `Masuk: ${mutasiMasuk} | Keluar: ${mutasiKeluar}`);
 
             renderDashboardPrestasi();
             renderDashboardSanksi();
@@ -1695,12 +1705,22 @@
                 return;
             }
             el.innerHTML = DB.prestasi.map(p => `
-                <div class="py-3 flex items-center gap-3">
-                    <img src="${p.foto || DB.settings.logo}" class="w-12 h-12 rounded-xl object-cover border border-emas-400 shrink-0">
-                    <div class="min-w-0 flex-1">
-                        <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-emas-100 text-madrasah-900">${p.kategori}</span>
-                        <h4 class="font-bold text-xs text-slate-900 truncate mt-0.5">${p.nama}</h4>
-                        <p class="text-xs text-madrasah-700 font-medium truncate">${p.juara}</p>
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                        <img src="${p.foto || DB.settings.logo}" class="w-12 h-12 rounded-xl object-cover border border-emas-400 shrink-0">
+                        <div class="min-w-0 flex-1">
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded bg-emas-100 text-madrasah-900">${p.kategori}</span>
+                            <h4 class="font-bold text-xs text-slate-900 truncate mt-0.5">${p.nama}</h4>
+                            <p class="text-xs text-madrasah-700 font-medium truncate">${p.juara}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="editPrestasiItem('${p.id}')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-bold transition cursor-pointer" title="Perbarui Prestasi">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deletePrestasiItem('${p.id}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold transition cursor-pointer" title="Hapus Prestasi">
+                            <i class="fas fa-trash"></i>
+                        </button>
                     </div>
                 </div>
             `).join('');
@@ -1772,41 +1792,43 @@
                 options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 70, max: 100 } }, plugins: { legend: { position: 'bottom' } } }
             });
 
-            // 3. Alumni L/P 3 Tahun Terakhir atau Rekap Jumlah Per Kelas Siswa L/P
+            // 3. Alumni L/P 3 Tahun Terakhir
             if (charts.alumni) charts.alumni.destroy();
-            const titleEl = document.getElementById('chart3-title');
+            const years = ['2024', '2025', '2026'];
+            const alumniL = [18, 22, DB.siswa.filter(s => s.status === 'Alumni' && s.tahunLulus === '2026' && s.jk === 'Laki-laki').length + 14];
+            const alumniP = [21, 25, DB.siswa.filter(s => s.status === 'Alumni' && s.tahunLulus === '2026' && s.jk === 'Perempuan').length + 19];
 
-            if (chart3Mode === 'alumni') {
-                if (titleEl) titleEl.textContent = 'Alumni (L/P) 3 Tahun Terakhir';
-                const years = ['2024', '2025', '2026'];
-                const alumniL = [18, 22, DB.siswa.filter(s => s.status === 'Alumni' && s.tahunLulus === '2026' && s.jk === 'Laki-laki').length + 14];
-                const alumniP = [21, 25, DB.siswa.filter(s => s.status === 'Alumni' && s.tahunLulus === '2026' && s.jk === 'Perempuan').length + 19];
+            charts.alumni = new Chart(document.getElementById('chartAlumniTahun'), {
+                type: 'bar',
+                data: {
+                    labels: years,
+                    datasets: [
+                        { label: 'Alumni Laki-laki', data: alumniL, backgroundColor: '#065f46', borderRadius: 6 },
+                        { label: 'Alumni Perempuan', data: alumniP, backgroundColor: '#facc15', borderRadius: 6 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
 
-                charts.alumni = new Chart(document.getElementById('chartAlumniTahun'), {
-                    type: 'bar',
-                    data: {
-                        labels: years,
-                        datasets: [
-                            { label: 'Alumni Laki-laki', data: alumniL, backgroundColor: '#065f46', borderRadius: 6 },
-                            { label: 'Alumni Perempuan', data: alumniP, backgroundColor: '#facc15', borderRadius: 6 }
-                        ]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-                });
-            } else {
-                if (titleEl) titleEl.textContent = 'Rekap Per Kelas Siswa (L/P)';
-                charts.alumni = new Chart(document.getElementById('chartAlumniTahun'), {
-                    type: 'bar',
-                    data: {
-                        labels: kelasLabels,
-                        datasets: [
-                            { label: 'Laki-laki', data: dataL, backgroundColor: '#047857', borderRadius: 6 },
-                            { label: 'Perempuan', data: dataP, backgroundColor: '#eab308', borderRadius: 6 }
-                        ]
-                    },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
-                });
-            }
+            // 4. Rekap Jumlah Per Kelas Siswa Laki-Laki & Perempuan
+            if (charts.rekapKelas) charts.rekapKelas.destroy();
+            const rekapLabels = kelasLabels.map((k, idx) => `${k} (L:${dataL[idx]}, P:${dataP[idx]})`);
+            const rekapTotals = kelasLabels.map((_, idx) => dataL[idx] + dataP[idx]);
+
+            charts.rekapKelas = new Chart(document.getElementById('chartRekapKelasLP'), {
+                type: 'doughnut',
+                data: {
+                    labels: rekapLabels,
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: rekapTotals,
+                        backgroundColor: ['#064e3b', '#047857', '#10b981', '#eab308', '#facc15', '#022c22'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } } }
+            });
         }
 
         // --- 5. EXCEL IMPORT / EXPORT ---
@@ -1844,7 +1866,7 @@
                 ];
             } else {
                 sheetName = "Template_Guru";
-                headers = [["NIP", "NUPTK", "NPK", "NAMA", "NIK", "TEMPAT_LAHIR", "TANGGAL_LAHIR", "JENIS_KELAMIN", "MAPEL_JABATAN", "PENDIDIKAN", "NO_HP", "ALAMAT"]];
+                headers = [["NIP", "NUPTK", "PEGID", "NPK", "NAMA", "NIK", "TEMPAT_LAHIR", "TANGGAL_LAHIR", "JENIS_KELAMIN", "MAPEL_JABATAN", "PENDIDIKAN", "NO_HP", "ALAMAT"]];
             }
             const ws = XLSX.utils.aoa_to_sheet(headers);
             const wb = XLSX.utils.book_new();
@@ -1940,7 +1962,7 @@
                     rows.forEach((r, idx) => {
                         DB.guru.push({
                             id: 'G' + Date.now() + idx,
-                            nip: String(r.NIP || ''), nuptk: String(r.NUPTK || ''), npk: String(r.NPK || ''),
+                            nip: String(r.NIP || ''), nuptk: String(r.NUPTK || ''), pegid: String(r.PEGID || r.pegid || ''), npk: String(r.NPK || ''),
                             nama: r.NAMA || 'Tanpa Nama', nik: String(r.NIK || ''), tmpLahir: r.TEMPAT_LAHIR || '',
                             tglLahir: r.TANGGAL_LAHIR || '', jk: (r.JENIS_KELAMIN === 'P' || r.JENIS_KELAMIN === 'Perempuan') ? 'Perempuan' : 'Laki-laki',
                             mapel: r.MAPEL_JABATAN || '', pendidikan: r.PENDIDIKAN || '', hp: String(r.NO_HP || ''),
@@ -2057,6 +2079,7 @@
                 nama: document.getElementById('g-nama').value,
                 nip: document.getElementById('g-nip').value,
                 nuptk: document.getElementById('g-nuptk').value,
+                pegid: document.getElementById('g-pegid').value,
                 npk: document.getElementById('g-npk').value,
                 nik: document.getElementById('g-nik').value,
                 tmpLahir: document.getElementById('g-tmpLahir').value,
@@ -2076,6 +2099,7 @@
             }
             e.target.reset();
             document.getElementById('g-id').value = '';
+            document.getElementById('g-pegid').value = '';
             saveDB();
             showToast("Data guru berhasil disimpan!");
         }
@@ -2245,6 +2269,7 @@
                             <p><strong>Nama Lengkap:</strong> ${g.nama}</p>
                             <p><strong>NIP:</strong> ${g.nip}</p>
                             <p><strong>NUPTK:</strong> ${g.nuptk}</p>
+                            <p><strong>PegID:</strong> ${g.pegid || '-'}</p>
                             <p><strong>NPK:</strong> ${g.npk}</p>
                             <p><strong>NIK:</strong> ${g.nik}</p>
                             <p><strong>Jenis Kelamin:</strong> ${g.jk}</p>
@@ -2382,6 +2407,7 @@
             setVal('g-nama', g.nama);
             setVal('g-nip', g.nip);
             setVal('g-nuptk', g.nuptk);
+            setVal('g-pegid', g.pegid);
             setVal('g-npk', g.npk);
             setVal('g-nik', g.nik);
             setVal('g-tmpLahir', g.tmpLahir);
@@ -2506,12 +2532,13 @@
                     </div>
                     <div class="flex items-center gap-3 my-auto pt-1">
                         <img src="${s.foto}" class="w-14 h-18 rounded-lg object-cover border-2 border-emas-400 bg-white">
-                        <div class="text-[9px] leading-snug space-y-0.5 flex-1 bg-black/30 p-1.5 rounded-lg">
+                        <div class="text-[8.5px] leading-tight space-y-0.5 flex-1 bg-black/30 p-1.5 rounded-lg">
                             <p class="font-extrabold text-[10px] text-emas-300 uppercase truncate">${s.nama}</p>
-                            <p>NISN / NISM : ${s.nisn}</p>
+                            <p>NISN / NSM : ${s.nisn} / ${DB.settings.nsm}</p>
                             <p>Jenis Kelamin : <strong>${s.jk}</strong></p>
                             <p>TTL : ${s.tmpLahir}, ${s.tglLahir}</p>
                             <p>Kelas : ${s.kelas}</p>
+                            <p class="truncate">Alamat : ${s.alamat || '-'}</p>
                         </div>
                         <div id="qr-siswa-box" class="bg-white p-1 rounded-md shrink-0"></div>
                     </div>
@@ -2546,11 +2573,12 @@
                     </div>
                     <div class="flex items-center gap-3 my-auto pt-1">
                         <img src="${g.foto}" class="w-14 h-18 rounded-lg object-cover border-2 border-emas-400 bg-white">
-                        <div class="text-[9px] leading-snug space-y-0.5 flex-1 bg-black/30 p-1.5 rounded-lg">
+                        <div class="text-[8.5px] leading-tight space-y-0.5 flex-1 bg-black/30 p-1.5 rounded-lg">
                             <p class="font-extrabold text-[10px] text-emas-300 uppercase truncate">${g.nama}</p>
-                            <p>NIP/NUPTK : ${g.nip || g.nuptk}</p>
-                            <p>Jenis Kelamin : <strong>${g.jk}</strong></p>
-                            <p>Jabatan : ${g.mapel}</p>
+                            <p>NIP/NUPTK : ${g.nip || g.nuptk || '-'}</p>
+                            <p>PegID / NPK : ${g.pegid || '-'} / ${g.npk || '-'}</p>
+                            <p>L/P : <strong>${g.jk}</strong> • Jabatan: ${g.mapel}</p>
+                            <p class="truncate">Alamat : ${g.alamat || '-'}</p>
                         </div>
                         <div id="qr-guru-box" class="bg-white p-1 rounded-md shrink-0"></div>
                     </div>
@@ -2960,26 +2988,61 @@
 
         function savePrestasi(e) {
             e.preventDefault();
-            DB.prestasi.unshift({
+            const item = {
                 id: 'PR' + Date.now(),
                 kategori: document.getElementById('pr-kategori').value,
                 nama: document.getElementById('pr-nama').value,
                 juara: document.getElementById('pr-juara').value,
                 foto: document.getElementById('pr-foto-data').value || DB.settings.logo
-            });
+            };
+            DB.prestasi.unshift(item);
             e.target.reset();
+            document.getElementById('pr-foto-data').value = '';
             saveDB();
             showToast("Prestasi berhasil dipublikasikan ke Dashboard!");
         }
 
+        function editPrestasiItem(id) {
+            const p = DB.prestasi.find(x => x.id === id);
+            if (!p) return;
+            navigate('prestasi');
+            document.getElementById('pr-kategori').value = p.kategori;
+            document.getElementById('pr-nama').value = p.nama;
+            document.getElementById('pr-juara').value = p.juara;
+            document.getElementById('pr-foto-data').value = p.foto || '';
+            DB.prestasi = DB.prestasi.filter(x => x.id !== id);
+            saveDB();
+            showToast("Data prestasi dimuat ke form. Perbarui lalu klik Publikasikan ke Beranda.");
+        }
+
+        function deletePrestasiItem(id) {
+            const p = DB.prestasi.find(x => x.id === id);
+            if (!p) return;
+            openConfirmModal(
+                "Hapus Data Prestasi",
+                `Hapus prestasi "${p.juara}" atas nama ${p.nama}?`,
+                () => {
+                    DB.prestasi = DB.prestasi.filter(x => x.id !== id);
+                    saveDB();
+                    showToast("Data prestasi telah dihapus.");
+                }
+            );
+        }
+
         function renderPrestasiGrid() {
             document.getElementById('grid-prestasi').innerHTML = DB.prestasi.map(p => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-center gap-4">
-                    <img src="${p.foto}" class="w-16 h-16 rounded-2xl object-cover border-2 border-emas-400">
-                    <div>
-                        <span class="px-2 py-0.5 rounded bg-madrasah-900 text-emas-400 text-[10px] font-bold">${p.kategori}</span>
-                        <h4 class="font-bold text-sm text-slate-900 mt-1">${p.nama}</h4>
-                        <p class="text-xs text-madrasah-700 font-semibold">${p.juara}</p>
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.foto}" class="w-16 h-16 rounded-2xl object-cover border-2 border-emas-400 shrink-0">
+                        <div class="min-w-0">
+                            <span class="px-2 py-0.5 rounded bg-madrasah-900 text-emas-400 text-[10px] font-bold">${p.kategori}</span>
+                            <h4 class="font-bold text-sm text-slate-900 mt-1 truncate">${p.nama}</h4>
+                            <p class="text-xs text-madrasah-700 font-semibold">${p.juara}</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-1 shrink-0">
+                        <button onclick="editPrestasiItem('${p.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-[11px] font-bold cursor-pointer">Edit</button>
+                        <button onclick="deletePrestasiItem('${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold cursor-pointer">Hapus</button>
                     </div>
                 </div>
             `).join('');
