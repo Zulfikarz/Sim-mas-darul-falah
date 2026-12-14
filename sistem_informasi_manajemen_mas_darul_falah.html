@@ -317,36 +317,33 @@
                 </div>
             </div>
 
-            <!-- MAIN VIEW CONTAINER -->
-            <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+            <!-- Konten Utama Dinamis -->
+            <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
 
-                <!-- ==================== 1. HALAMAN BERANDA ==================== -->
+                <!-- ==================== 1. BERANDA / DASHBOARD ==================== -->
                 <section id="view-beranda" class="view-section space-y-6">
-                    <!-- Kartu Berwarna Hijau Tua (Sesuai Spesifikasi: Tanpa 4 menu pintasan utama) -->
-                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-madrasah-900 via-madrasah-800 to-madrasah-950 text-white p-6 sm:p-10 shadow-xl border-b-4 border-emas-400">
+                    <!-- Kartu Sambutan Hijau Tua -->
+                    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-madrasah-950 via-madrasah-900 to-madrasah-800 text-white p-6 sm:p-8 shadow-xl border-b-4 border-emas-400">
                         <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                             <div class="space-y-3 max-w-2xl">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emas-400/20 border border-emas-400/40 text-emas-300 text-xs font-bold tracking-wider uppercase">
-                                        <i class="fas fa-mosque"></i> SELAMAT DATANG DI SISTEM INFORMASI MADRASAH
-                                    </span>
-                                    <span id="hero-nsm-badge" class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/20 text-emas-300 text-xs font-bold">
-                                        NSM: 131211000045
-                                    </span>
+                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emas-400/20 border border-emas-400/40 text-emas-300 text-xs font-bold tracking-wider uppercase">
+                                    <i class="fas fa-mosque"></i>
+                                    <span>SELAMAT DATANG DI SISTEM INFORMASI MADRASAH</span>
                                 </div>
                                 <h1 id="hero-madrasah-title" class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
                                     MAS Darul Falah
                                 </h1>
-                                <p class="text-madrasah-100 text-sm sm:text-base leading-relaxed">
-                                    Portal terintegrasi untuk pengelolaan administrasi data induk siswa, kepegawaian pendidik & tenaga kependidikan, persuratan digital, rekam jejak prestasi, kedisiplinan, serta layanan akademik madrasah yang cepat, akurat, dan transparan.
+                                <p class="text-sm sm:text-base text-madrasah-100 leading-relaxed">
+                                    Portal terintegrasi untuk pengelolaan administrasi data induk siswa, kepegawaian pendidik &amp; tenaga kependidikan, persuratan digital, rekam jejak prestasi, kedisiplinan, serta layanan akademik madrasah yang cepat, akurat, dan transparan.
                                 </p>
-                                <div class="pt-2 flex flex-wrap gap-3">
+                                <div class="pt-2 flex flex-wrap items-center gap-3">
                                     <button onclick="openRingkasanPublikasi()" class="bg-emas-400 hover:bg-emas-300 text-madrasah-950 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-lg transition cursor-pointer">
                                         <i class="fas fa-print"></i> Cetak / Publikasi Ringkasan Madrasah
                                     </button>
                                     <button onclick="navigate('database')" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
                                         <i class="fas fa-file-excel text-emas-400"></i> Kelola Database Excel
                                     </button>
+                                    <span id="hero-nsm-badge" class="text-xs font-semibold text-emas-300 bg-black/25 px-3 py-2 rounded-xl border border-white/10">NSM: 131211000045</span>
                                 </div>
                             </div>
                             <div class="hidden md:flex flex-col items-center justify-center bg-white/5 border border-white/15 rounded-2xl p-5 backdrop-blur-xs shrink-0">
@@ -510,11 +507,14 @@
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                             <div>
                                 <h2 class="font-display font-bold text-lg text-madrasah-900">Database Excel / Spreadsheet Terpadu</h2>
-                                <p class="text-xs text-slate-500">Unduh templat Excel resmi berisi seluruh kolom induk (NISN, NIP, NUPTK, NPK, NISM, NIK, Ortu, Wali, Ijazah, Nilai) lalu unggah kembali.</p>
+                                <p class="text-xs text-slate-500">Unduh templat Excel resmi berisi seluruh kolom induk (NISN, NIP, NUPTK, NPK, NISM, NIK, Ortu, Wali, Ijazah, Nilai Mapel) lalu unggah kembali.</p>
                             </div>
                             <div class="flex flex-wrap gap-2">
                                 <button onclick="downloadExcelTemplate('siswa')" class="bg-madrasah-800 hover:bg-madrasah-900 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                                     <i class="fas fa-download text-emas-400"></i> Templat Excel Siswa
+                                </button>
+                                <button onclick="downloadExcelTemplate('nilai_ijazah')" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fas fa-file-alt text-emas-300"></i> Templat Excel Nilai Mapel Ijazah
                                 </button>
                                 <button onclick="downloadExcelTemplate('guru')" class="bg-madrasah-700 hover:bg-madrasah-800 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
                                     <i class="fas fa-download text-emas-400"></i> Templat Excel Guru
@@ -525,13 +525,17 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div class="border-2 border-dashed border-madrasah-300 rounded-2xl p-4 bg-madrasah-50/50">
-                                <label class="block text-xs font-bold text-madrasah-900 mb-1">Unggah File Excel (.xlsx / .xls / .csv) Data Siswa:</label>
+                                <label class="block text-xs font-bold text-madrasah-900 mb-1">1. Unggah Excel Data Induk Siswa:</label>
                                 <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, 'siswa')" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-madrasah-800 file:text-white hover:file:bg-madrasah-900 cursor-pointer">
                             </div>
+                            <div class="border-2 border-dashed border-emerald-300 rounded-2xl p-4 bg-emerald-50/50">
+                                <label class="block text-xs font-bold text-emerald-950 mb-1">2. Unggah Excel Nilai Mapel Ijazah:</label>
+                                <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, 'nilai_ijazah')" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-700 file:text-white hover:file:bg-emerald-800 cursor-pointer">
+                            </div>
                             <div class="border-2 border-dashed border-amber-300 rounded-2xl p-4 bg-amber-50/40">
-                                <label class="block text-xs font-bold text-slate-800 mb-1">Unggah File Excel (.xlsx / .xls / .csv) Data Guru/Tendik:</label>
+                                <label class="block text-xs font-bold text-slate-800 mb-1">3. Unggah Excel Data Guru/Tendik:</label>
                                 <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event, 'guru')" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emas-500 file:text-madrasah-950 hover:file:bg-emas-400 cursor-pointer">
                             </div>
                         </div>
@@ -1267,19 +1271,19 @@
         </div>
     </div>
 
-    <!-- Modal Input Tahun Pelajaran Custom -->
+    <!-- Modal Pengaturan Tahun Pelajaran (Opsional) -->
     <div id="tp-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
             <div class="bg-madrasah-900 text-white px-5 py-3.5 flex items-center justify-between border-b-4 border-emas-400">
-                <h3 class="font-display font-bold text-sm">Atur Tahun Pelajaran</h3>
-                <button onclick="document.getElementById('tp-modal').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
+                <h3 class="font-display font-bold text-sm">Tahun Pelajaran (Opsional)</h3>
+                <button type="button" onclick="document.getElementById('tp-modal').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer"><i class="fas fa-times"></i></button>
             </div>
             <form onsubmit="submitCustomTP(event)" class="p-5 space-y-3 text-xs">
-                <label class="font-semibold block">Masukkan Tahun Pelajaran (contoh: 2026/2027 atau kosongkan):</label>
-                <input type="text" id="custom-tp-input" placeholder="2026/2027" class="w-full border rounded-xl p-2.5 font-bold">
+                <label class="font-semibold block">Masukkan Tahun Pelajaran (kosongkan jika opsional/disembunyikan):</label>
+                <input type="text" id="custom-tp-input" placeholder="Contoh: 2026/2027" class="w-full border rounded-xl p-2.5 font-bold">
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="document.getElementById('tp-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl border font-semibold cursor-pointer">Batal</button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-madrasah-900 text-emas-400 font-bold cursor-pointer">Terapkan</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-madrasah-900 text-emas-400 font-bold cursor-pointer">Simpan</button>
                 </div>
             </form>
         </div>
@@ -1309,7 +1313,14 @@
                     id: "S001", nama: "Ahmad Fauzan Al-Ghifari", nisn: "0087654321", nism: "13121100004524001", nik: "1107011205080001",
                     tmpLahir: "Banda Aceh", tglLahir: "2008-05-12", jk: "Laki-laki", agama: "Islam", kelas: "XII IPA 1", status: "Aktif",
                     anakKe: "1", jmlSaudara: "3", hp: "081265432101", tglMasuk: "2024-07-15", diterimaKelas: "X",
-                    noIjazah: "MTs-24001928", nilaiRata: "91.4 (Fisika: 94)", tahunLulus: "", alamat: "Desa Meunasah Baro, Kec. Darul Falah",
+                    noIjazah: "MTs-24001928", nilaiRata: "91.4", tahunLulus: "",
+                    nilaiMapel: {
+                        "Al-Qur'an Hadits": 92, "Akidah Akhlak": 91, "Fiqih": 93, "SKI": 90, "Bahasa Arab": 89,
+                        "PPKn": 90, "Bahasa Indonesia": 91, "Matematika": 94, "Sejarah Indonesia": 88,
+                        "Bahasa Inggris": 92, "Seni Budaya": 90, "PJOK": 91, "Prakarya": 90,
+                        "Peminatan 1 (Fisika)": 95, "Peminatan 2 (Kimia)": 93, "Peminatan 3 (Biologi)": 92
+                    },
+                    alamat: "Desa Meunasah Baro, Kec. Darul Falah",
                     noKK: "1107010908070012", namaAyah: "Zulkifli Hasan", nikAyah: "1107010101780002", pendAyah: "S1", pekAyah: "PNS",
                     namaIbu: "Cut Nurul Hidayah", nikIbu: "1107014506800003", pendIbu: "D3", pekIbu: "Bidan", hpOrtu: "081360001122",
                     pendapatanOrtu: "Rp 5.500.000", alamatOrtu: "Desa Meunasah Baro", namaWali: "-", nikWali: "-", pendWali: "-", pekWali: "-", hpAlamatWali: "-",
@@ -1320,7 +1331,14 @@
                     id: "S002", nama: "Siti Aisyah Humaira", nisn: "0089123456", nism: "13121100004524002", nik: "1107015408080004",
                     tmpLahir: "Sigli", tglLahir: "2008-08-14", jk: "Perempuan", agama: "Islam", kelas: "XI IPS 1", status: "Aktif",
                     anakKe: "2", jmlSaudara: "2", hp: "082277889900", tglMasuk: "2025-07-14", diterimaKelas: "X",
-                    noIjazah: "MTs-25008812", nilaiRata: "89.8 (Ekonomi: 92)", tahunLulus: "", alamat: "Jl. Utama No. 4, Darul Falah",
+                    noIjazah: "MTs-25008812", nilaiRata: "89.8", tahunLulus: "",
+                    nilaiMapel: {
+                        "Al-Qur'an Hadits": 90, "Akidah Akhlak": 91, "Fiqih": 89, "SKI": 88, "Bahasa Arab": 89,
+                        "PPKn": 90, "Bahasa Indonesia": 91, "Matematika": 88, "Sejarah Indonesia": 90,
+                        "Bahasa Inggris": 90, "Seni Budaya": 89, "PJOK": 88, "Prakarya": 90,
+                        "Peminatan 1 (Ekonomi)": 92, "Peminatan 2 (Sosiologi)": 91, "Peminatan 3 (Geografi)": 90
+                    },
+                    alamat: "Jl. Utama No. 4, Darul Falah",
                     noKK: "1107011102050009", namaAyah: "M. Yusuf", nikAyah: "1107011212750001", pendAyah: "SMA", pekAyah: "Wiraswasta",
                     namaIbu: "Rahmawati", nikIbu: "1107015003790002", pendIbu: "SMA", pekIbu: "Ibu Rumah Tangga", hpOrtu: "085277665544",
                     pendapatanOrtu: "Rp 3.500.000", alamatOrtu: "Jl. Utama No. 4", namaWali: "-", nikWali: "-", pendWali: "-", pekWali: "-", hpAlamatWali: "-",
@@ -1331,7 +1349,14 @@
                     id: "S003", nama: "Muhammad Rizki Maulana", nisn: "0091122334", nism: "13121100004525015", nik: "1107011010090005",
                     tmpLahir: "Bireuen", tglLahir: "2009-10-10", jk: "Laki-laki", agama: "Islam", kelas: "X Agama", status: "Aktif",
                     anakKe: "1", jmlSaudara: "1", hp: "082361112233", tglMasuk: "2026-07-13", diterimaKelas: "X",
-                    noIjazah: "SMP-26001122", nilaiRata: "87.5 (Tafsir: 91)", tahunLulus: "", alamat: "Gampong Cot, Darul Falah",
+                    noIjazah: "SMP-26001122", nilaiRata: "87.5", tahunLulus: "",
+                    nilaiMapel: {
+                        "Al-Qur'an Hadits": 91, "Akidah Akhlak": 90, "Fiqih": 92, "SKI": 89, "Bahasa Arab": 90,
+                        "PPKn": 86, "Bahasa Indonesia": 87, "Matematika": 85, "Sejarah Indonesia": 86,
+                        "Bahasa Inggris": 86, "Seni Budaya": 87, "PJOK": 88, "Prakarya": 87,
+                        "Peminatan 1 (Ilmu Tafsir)": 91, "Peminatan 2 (Ilmu Hadits)": 90, "Peminatan 3 (Ushul Fiqih)": 90
+                    },
+                    alamat: "Gampong Cot, Darul Falah",
                     noKK: "1107012004080003", namaAyah: "Ibrahim", nikAyah: "1107010505820001", pendAyah: "S1", pekAyah: "Guru",
                     namaIbu: "Fatimah", nikIbu: "1107014809840002", pendIbu: "S1", pekIbu: "Guru", hpOrtu: "081269998877",
                     pendapatanOrtu: "Rp 6.000.000", alamatOrtu: "Gampong Cot", namaWali: "-", nikWali: "-", pendWali: "-", pekWali: "-", hpAlamatWali: "-",
@@ -1342,7 +1367,14 @@
                     id: "S004", nama: "Nadia Putri Salsabila", nisn: "0075544332", nism: "13121100004523009", nik: "1107016102070002",
                     tmpLahir: "Aceh Besar", tglLahir: "2007-02-21", jk: "Perempuan", agama: "Islam", kelas: "Lulus 2026", status: "Alumni",
                     anakKe: "3", jmlSaudara: "3", hp: "085311223344", tglMasuk: "2023-07-17", diterimaKelas: "X",
-                    noIjazah: "MA-1100459821", nilaiRata: "92.6 (Biologi: 95)", tahunLulus: "2026", alamat: "Komplek Pelajar Blok B",
+                    noIjazah: "MA-1100459821", nilaiRata: "92.6", tahunLulus: "2026",
+                    nilaiMapel: {
+                        "Al-Qur'an Hadits": 93, "Akidah Akhlak": 92, "Fiqih": 94, "SKI": 91, "Bahasa Arab": 91,
+                        "PPKn": 92, "Bahasa Indonesia": 93, "Matematika": 92, "Sejarah Indonesia": 91,
+                        "Bahasa Inggris": 94, "Seni Budaya": 91, "PJOK": 92, "Prakarya": 92,
+                        "Peminatan 1 (Biologi)": 95, "Peminatan 2 (Kimia)": 94, "Peminatan 3 (Fisika)": 93
+                    },
+                    alamat: "Komplek Pelajar Blok B",
                     noKK: "1107011509020007", namaAyah: "Sulaiman", nikAyah: "1107010909700001", pendAyah: "S2", pekAyah: "Dosen",
                     namaIbu: "Mariana", nikIbu: "1107015505740003", pendIbu: "S1", pekIbu: "PNS", hpOrtu: "08116812345",
                     pendapatanOrtu: "Rp 8.000.000", alamatOrtu: "Komplek Pelajar Blok B", namaWali: "-", nikWali: "-", pendWali: "-", pekWali: "-", hpAlamatWali: "-",
@@ -1697,6 +1729,7 @@
 
         // --- 4. CHARTS (CHART.JS) ---
         function renderCharts() {
+            if (typeof Chart === 'undefined') return;
             // 1. Siswa L/P per Kelas
             const kelasMap = {};
             DB.siswa.filter(s => s.status === 'Aktif').forEach(s => {
@@ -1778,8 +1811,14 @@
 
         // --- 5. EXCEL IMPORT / EXPORT ---
         function downloadExcelTemplate(type) {
+            if (typeof XLSX === 'undefined') {
+                showToast("Pustaka Excel sedang dimuat, silakan coba beberapa detik lagi.", "error");
+                return;
+            }
             let headers = [];
+            let sheetName = "Template";
             if (type === 'siswa') {
+                sheetName = "Template_Siswa";
                 headers = [[
                     "NISN", "NISM", "NAMA", "NIK", "TEMPAT_LAHIR", "TANGGAL_LAHIR", "JENIS_KELAMIN", "KELAS_JURUSAN", "AGAMA",
                     "ALAMAT", "ANAK_KE", "JUMLAH_SAUDARA", "TANGGAL_MASUK", "DITERIMA_DI_KELAS", "NO_IJAZAH", "NILAI_RATA_RATA_MAPEL",
@@ -1788,14 +1827,30 @@
                     "NIK_WALI", "NAMA_WALI", "PENDIDIKAN_WALI", "PEKERJAAN_WALI", "NO_HP_ALAMAT_WALI",
                     "CITA_CITA", "HARAPAN_KESAN_PESAN", "RENCANA_SETELAH_LULUS", "STATUS"
                 ]];
+            } else if (type === 'nilai_ijazah') {
+                sheetName = "Nilai_Mapel_Ijazah";
+                headers = [
+                    [
+                        "NISN", "NAMA_SISWA", "JENIS_KELAMIN", "NO_IJAZAH", "TAHUN_LULUS",
+                        "QURAN_HADITS", "AKIDAH_AKHLAK", "FIQIH", "SKI", "BAHASA_ARAB",
+                        "PPKN", "BAHASA_INDONESIA", "MATEMATIKA", "SEJARAH_INDONESIA", "BAHASA_INGGRIS",
+                        "SENI_BUDAYA", "PJOK", "PRAKARYA", "MAPEL_PEMINATAN_1", "MAPEL_PEMINATAN_2", "MAPEL_PEMINATAN_3",
+                        "NILAI_RATA_RATA"
+                    ],
+                    [
+                        "0087654321", "Ahmad Fauzan Al-Ghifari", "Laki-laki", "MTs-24001928", "2026",
+                        92, 91, 93, 90, 89, 90, 91, 94, 88, 92, 90, 91, 90, 95, 93, 92, 91.4
+                    ]
+                ];
             } else {
+                sheetName = "Template_Guru";
                 headers = [["NIP", "NUPTK", "NPK", "NAMA", "NIK", "TEMPAT_LAHIR", "TANGGAL_LAHIR", "JENIS_KELAMIN", "MAPEL_JABATAN", "PENDIDIKAN", "NO_HP", "ALAMAT"]];
             }
             const ws = XLSX.utils.aoa_to_sheet(headers);
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, type === 'siswa' ? "Template_Siswa" : "Template_Guru");
+            XLSX.utils.book_append_sheet(wb, ws, sheetName);
             XLSX.writeFile(wb, `Template_${type.toUpperCase()}_MAS_Darul_Falah.xlsx`);
-            showToast(`Templat Excel ${type} berhasil diunduh!`);
+            showToast(`Templat Excel ${type.replace('_', ' ')} berhasil diunduh!`);
         }
 
         function handleExcelImport(e, type) {
@@ -1828,6 +1883,59 @@
                             status: r.STATUS || 'Aktif', foto: DB.settings.logo, statusIjazah: 'Belum Diambil', tglAmbilIjazah: '-'
                         });
                     });
+                } else if (type === 'nilai_ijazah') {
+                    let updated = 0;
+                    rows.forEach(r => {
+                        const nisn = String(r.NISN || '').trim();
+                        const target = DB.siswa.find(s => String(s.nisn).trim() === nisn || s.nama.toLowerCase() === String(r.NAMA_SISWA || '').toLowerCase());
+                        if (target) {
+                            const mapelObj = {};
+                            const mapelKeys = [
+                                ["QURAN_HADITS", "Al-Qur'an Hadits"],
+                                ["AKIDAH_AKHLAK", "Akidah Akhlak"],
+                                ["FIQIH", "Fiqih"],
+                                ["SKI", "SKI"],
+                                ["BAHASA_ARAB", "Bahasa Arab"],
+                                ["PPKN", "PPKn"],
+                                ["BAHASA_INDONESIA", "Bahasa Indonesia"],
+                                ["MATEMATIKA", "Matematika"],
+                                ["SEJARAH_INDONESIA", "Sejarah Indonesia"],
+                                ["BAHASA_INGGRIS", "Bahasa Inggris"],
+                                ["SENI_BUDAYA", "Seni Budaya"],
+                                ["PJOK", "PJOK"],
+                                ["PRAKARYA", "Prakarya"],
+                                ["MAPEL_PEMINATAN_1", "Mapel Peminatan 1"],
+                                ["MAPEL_PEMINATAN_2", "Mapel Peminatan 2"],
+                                ["MAPEL_PEMINATAN_3", "Mapel Peminatan 3"]
+                            ];
+                            let sum = 0, cnt = 0;
+                            mapelKeys.forEach(([col, label]) => {
+                                if (r[col] !== undefined && r[col] !== '') {
+                                    mapelObj[label] = r[col];
+                                    const num = Number(r[col]);
+                                    if (!isNaN(num)) { sum += num; cnt++; }
+                                }
+                            });
+                            Object.keys(r).forEach(k => {
+                                if (!["NISN", "NAMA_SISWA", "JENIS_KELAMIN", "NO_IJAZAH", "TAHUN_LULUS", "NILAI_RATA_RATA"].includes(k) && !mapelKeys.some(([col]) => col === k)) {
+                                    if (r[k] !== undefined && r[k] !== '') {
+                                        mapelObj[k.replace(/_/g, ' ')] = r[k];
+                                        const num = Number(r[k]);
+                                        if (!isNaN(num)) { sum += num; cnt++; }
+                                    }
+                                }
+                            });
+                            target.nilaiMapel = mapelObj;
+                            const rata = r.NILAI_RATA_RATA || (cnt > 0 ? (sum / cnt).toFixed(2) : '');
+                            if (r.NO_IJAZAH) target.noIjazah = String(r.NO_IJAZAH);
+                            if (r.TAHUN_LULUS) target.tahunLulus = String(r.TAHUN_LULUS);
+                            target.nilaiRata = String(rata);
+                            updated++;
+                        }
+                    });
+                    saveDB();
+                    showToast(`Berhasil menyinkronkan nilai seluruh mata pelajaran ijazah untuk ${updated} siswa!`);
+                    return;
                 } else {
                     rows.forEach((r, idx) => {
                         DB.guru.push({
@@ -1902,6 +2010,7 @@
                 noIjazah: document.getElementById('s-noIjazah').value,
                 nilaiRata: document.getElementById('s-nilaiRata').value,
                 tahunLulus: document.getElementById('s-tahunLulus').value,
+                nilaiMapel: existing && existing.nilaiMapel ? existing.nilaiMapel : {},
                 alamat: document.getElementById('s-alamat').value,
                 noKK: document.getElementById('s-noKK').value,
                 namaAyah: document.getElementById('s-namaAyah').value,
@@ -2061,6 +2170,31 @@
             if (type === 'siswa') {
                 const s = DB.siswa.find(x => x.id === id);
                 document.getElementById('detail-modal-title').textContent = `Lembar Buku Induk: ${s.nama}`;
+                const mapelEntries = s.nilaiMapel ? Object.entries(s.nilaiMapel) : [];
+                const mapelTableHTML = mapelEntries.length > 0 ? `
+                    <div class="border-t pt-4 text-xs">
+                        <h5 class="font-bold text-madrasah-900 mb-2 uppercase">Daftar Nilai Mata Pelajaran Ijazah (Rata-Rata: ${s.nilaiRata || '-'})</h5>
+                        <table class="w-full border-collapse border border-slate-300 text-xs">
+                            <thead>
+                                <tr class="bg-slate-100">
+                                    <th class="border border-slate-300 p-1.5 text-left w-10">No</th>
+                                    <th class="border border-slate-300 p-1.5 text-left">Mata Pelajaran</th>
+                                    <th class="border border-slate-300 p-1.5 text-center w-24">Nilai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${mapelEntries.map(([mp, val], idx) => `
+                                    <tr>
+                                        <td class="border border-slate-300 p-1.5">${idx + 1}</td>
+                                        <td class="border border-slate-300 p-1.5 font-medium">${mp}</td>
+                                        <td class="border border-slate-300 p-1.5 text-center font-bold">${val}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                ` : '';
+
                 html = `
                     <div class="flex flex-col sm:flex-row gap-6 items-start">
                         <img src="${s.foto}" class="w-32 h-40 rounded-2xl object-cover border-4 border-madrasah-800 shadow">
@@ -2074,7 +2208,7 @@
                             <p><strong>Kelas / Status:</strong> ${s.kelas} (${s.status})</p>
                             <p><strong>Anak Ke / Saudara:</strong> Ke-${s.anakKe} dari ${s.jmlSaudara} bersaudara</p>
                             <p><strong>Tanggal Masuk / Kelas:</strong> ${s.tglMasuk} (Kelas ${s.diterimaKelas})</p>
-                            <p><strong>No. Ijazah / Nilai Mapel / Lulus:</strong> ${s.noIjazah} / ${s.nilaiRata} / ${s.tahunLulus || '-'}</p>
+                            <p><strong>No. Ijazah / Rata-Rata / Lulus:</strong> ${s.noIjazah} / ${s.nilaiRata} / ${s.tahunLulus || '-'}</p>
                             <p><strong>No. HP Siswa:</strong> ${s.hp}</p>
                             <p><strong>No. KK:</strong> ${s.noKK}</p>
                             <p class="sm:col-span-2"><strong>Alamat Siswa:</strong> ${s.alamat}</p>
@@ -2099,6 +2233,7 @@
                             <p><strong>HP & Alamat Wali:</strong> ${s.hpAlamatWali}</p>
                         </div>
                     </div>
+                    ${mapelTableHTML}
                 `;
             } else {
                 const g = DB.guru.find(x => x.id === id);
@@ -2432,8 +2567,14 @@
         }
 
         function previewKartu(type) {
-            const dom = document.getElementById(type === 'siswa' ? 'live-kartu-siswa' : 'live-kartu-guru').innerHTML;
-            openPreviewModal(`Cetak Kartu Identitas ${type === 'siswa' ? 'Pelajar' : 'Guru'}`, `<div class="flex flex-col items-center gap-4 py-8">${dom}<p class="text-xs text-slate-500">Ukuran Standar ID Card PVC (85.6mm x 54mm)</p></div>`, `Kartu Identitas ${type} - ${DB.settings.namaMadrasah}`);
+            const container = document.getElementById(type === 'siswa' ? 'live-kartu-siswa' : 'live-kartu-guru');
+            const clone = container.cloneNode(true);
+            const origCanvas = container.querySelector('canvas');
+            const cloneQrBox = clone.querySelector(type === 'siswa' ? '#qr-siswa-box' : '#qr-guru-box');
+            if (origCanvas && cloneQrBox) {
+                cloneQrBox.innerHTML = `<img src="${origCanvas.toDataURL('image/png')}" style="width:42px;height:42px;display:block;">`;
+            }
+            openPreviewModal(`Cetak Kartu Identitas ${type === 'siswa' ? 'Pelajar' : 'Guru'}`, `<div class="flex flex-col items-center gap-4 py-8">${clone.innerHTML}<p class="text-xs text-slate-500">Ukuran Standar ID Card PVC (85.6mm x 54mm)</p></div>`, `Kartu Identitas ${type} - ${DB.settings.namaMadrasah}`);
         }
 
         // --- 9. PERSURATAN, REKOMENDASI, MUTASI, SANKSI & RINGKASAN ---
@@ -2985,6 +3126,10 @@
         function exportPreviewToPDF() {
             const element = document.getElementById('print-area');
             const filename = document.getElementById('preview-modal-title').textContent.replace(/\s+/g, '_') + '.pdf';
+            if (typeof html2pdf === 'undefined') {
+                window.print();
+                return;
+            }
             const opt = {
                 margin: 10,
                 filename: filename,
